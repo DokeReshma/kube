@@ -1,0 +1,63 @@
+1. How do you check the version of Kubernetes installed?
+Command:
+kubectl version --short
+
+2. How do you get information about a specific pod?
+Command: 
+kubectl describe pod <pod-name> -n <namespace>
+Example: kubectl describe pod nginx-pod -n default
+
+3. How to get list all pods running in a specific namespace?
+Command:
+kubectl get pods -n <namespace>
+
+4. How do you execute a command inside a running pod?
+Command:
+kubectl exec -it <pod-name> -n <namespace> -- <command>
+
+Example (access a shell): kubectl exec -it nginx-pod -n default -- /bin/
+
+5. How do you create a resource from a YAML file?
+Command:
+kubectl apply -f <file.yaml>
+
+Example: kubectl apply -f deployment.yaml
+
+6. How do you delete a resource in Kubernetes?
+Command:
+kubectl delete <resource-type> <resource-name>
+
+Example: kubectl delete pod nginx-pod
+
+7.How do you expose a deployment as a service?
+Command:
+kubectl expose deployment <deployment-name> --type=<service-type> --port=<port>
+
+Example: kubectl expose deployment nginx-deployment --type=NodePort --port=80
+
+
+8.How do you scale a deployment?
+Command:
+kubectl scale deployment <deployment-name> --replicas=<number>
+
+Example: kubectl scale deployment nginx-deployment --replicas=5
+
+9. How do you delete a resource in Kubernetes?
+Command:
+kubectl delete <resource-type> <resource-name>
+
+Example: kubectl delete pod nginx-pod
+
+10. How do you view cluster-wide resources like nodes?
+Command:
+kubectl get nodes
+
+NAME STATUS ROLES AGE VERSION
+ip-192-168-1-1 Ready master 30d v1.23.3
+
+11.How do you debug a node or pod issue?
+Commands:
+# Check node status
+kubectl describe node <node-name>
+# Check pod events
+kubectl describe pod <pod-name>
